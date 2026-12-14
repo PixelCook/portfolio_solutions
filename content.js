@@ -1,120 +1,79 @@
-/* All editable page content lives here. To add a project, workshop, or post,
+/* All editable page content lives here. To add a project, post, or role,
    push a new object into the matching array below — index.html and render.js
    don't need to change. */
 
 const LINKS = {
   email: "zacharyigould@gmail.com",
-  // TODO: replace with your real LinkedIn profile URL before deploying.
   linkedin: "https://www.linkedin.com/in/zacharygo/",
   resume: "assets/resume.pdf",
 };
 
 const HERO = {
-  eyebrow: "Solutions Engineer / Solutions Architect",
+  role: "Solutions Engineer · Tel Aviv / U.S.",
   name: "Zachary Gould",
   thesis:
-    "Senior Developer Support Engineer at Cloudinary. I run POCs, own the technical sections of RFP/RFI responses, join sales calls as the technical voice in the room, and ship tools customers actually use. The title says support. The work is Solutions.",
-  chips: [
-    "Enterprise portfolio incl. Fortune 500 brands",
-    "Multi-year SLA & CSAT track record",
-    "14+ workshops, 3+ countries",
-    "Countless shipped tools",
+    "Five years at Cloudinary designing enterprise API, SDK, and CDN-backed solutions. The title says support. The work is Solutions.",
+  stats: [
+    { value: "$19M+", label: "ARR across 4 enterprise accounts" },
+    { value: "98%", label: "SLA satisfaction, 3 years" },
+    { value: "100%", label: "CSAT" },
   ],
 };
 
-const CREDIBILITY = [
+const WORK = [
   {
-    label: "Track record",
-    detail:
-      "Consistently exceeded SLA targets and sustained top-tier customer satisfaction across a multi-year enterprise account portfolio.",
+    key: "pre-sales",
+    text: "Discovery calls, proofs of concept, and the technical sections of RFP/RFI responses.",
   },
   {
-    label: "Enablement",
-    detail:
-      "14+ technical workshops delivered across India, Israel, U.S., and more",
+    key: "architecture",
+    text: "APIs, SDKs, transformation pipelines, caching, and CDN delivery for the highest-earning accounts.",
   },
   {
-    label: "Pre-sales",
-    detail:
-      "Run POCs, own RFP/RFI technical sections, and join exploratory sales calls as the technical voice in the room.",
+    key: "escalation",
+    text: "The call for time-sensitive CDN, TLS, and DNS issues. I bring Engineering in and arrive with a mitigation plan.",
   },
   {
-    label: "Post-sales",
-    detail:
-      "Help customers implement Cloudinary successfully, troubleshoot complex technical issues, and turn their requirements into practical, scalable solutions.",
+    key: "enablement",
+    text: "Yearly on-site training in India, Israel, and the U.S. I also teach internal classes on DNS/TLS, SQL, Snowflake, and media scripting.",
   },
-  {
-    label: "Built & shipped",
-    detail:
-      "Many tools built from recurring technical asks across support and pre-sales, in active use today.",
-  },
-];
-
-const CAPABILITIES = [
-  "Own technical relationships across a portfolio of enterprise accounts, including Fortune 500 brands.",
-  "Run proof-of-concepts and own the technical sections of RFP/RFI responses.",
-  "Join exploratory sales calls as the technical voice in the room.",
-  "Design and deliver technical enablement: workshops on CDN/DNS/TLS architecture, SQL/Snowflake analytics, media-transformation scripting, and more.",
-  "Build internal and customer-facing tools that turn recurring technical asks into reusable products.",
 ];
 
 const PROJECTS = [
   {
     name: "Cloudinary API Toolkit",
-    tag: "Built for Cloudinary CS",
-    problem:
-      "Bulk Cloudinary account operations customers needed weren't available in the Console, and one-off scripts didn't scale or stay safe.",
-    solution:
-      "A hosted, no-code workflow builder for bulk Admin/Upload API operations, with reusable operation blocks, dry-run validation, retries, and per-account rate limiting.",
-    outcome:
-      "Lets operations, customer success teams, and customers run high-volume account changes independently, safely, and repeatably.",
-    stack: ["Python", "FastAPI", "Cloudinary Admin/Upload APIs"],
+    summary:
+      "A no-code workflow builder for bulk Admin and Upload API operations, with dry runs, retries, and per-account rate limiting.",
+    outcome: "High-volume account changes without one-off scripts.",
+    stack: ["Python", "FastAPI", "Cloudinary APIs"],
     image: "assets/CloudinaryAPIToolkit.png",
+    imageAlt: "Cloudinary API Toolkit workflow builder",
     liveUrl: "https://cldtoolkit-730346332312.europe-west1.run.app/",
     repoUrl: "https://github.com/PixelCook/Cloudinary-API-toolkit",
   },
   {
     name: "Cloudinary Evaluator",
-    tag: "Growth & CS tool for Cloudinary",
-    problem:
-      "Cloudinary usage is hard to size up quickly, for new prospects and even experienced customers.",
-    solution:
-      "A tool that inspects a HAR file or pasted HTML and scores how much of Cloudinary's optimization toolkit a site is actually using, with personalized, exportable recommendations.",
-    outcome:
-      "Gives customer-facing teams a fast, credible way to demonstrate optimization impact in a single sales or support conversation.",
+    summary:
+      "Reads a HAR file or HTML and scores how much of Cloudinary's optimization toolkit a site actually uses.",
+    outcome: "Proves optimization impact in a single sales call.",
     stack: ["React", "Vite"],
+    image: "assets/evaluator.jpg",
+    imageAlt: "Cloudinary Evaluator scoring cloudinary.com at 94% of potential optimization value",
     liveUrl: "https://evaluator-a9d.pages.dev/",
     repoUrl: "https://github.com/PixelCook/evaluator",
-    image: "assets/evaluator.jpg",
-    imageAlt: "Cloudinary Evaluator scoring cloudinary.com at 94% of potential optimization value across 147 assets",
   },
   {
     name: "Video Tutorial Platform",
-    tag: "Built for Cloudinary CS",
-    problem:
-      "Turning raw customer and demo videos into polished, publishable tutorials was a manual, one-off effort every time.",
-    solution:
-      "A pipeline that takes signed Cloudinary video uploads through transcription, AI-generated articles with timestamped stills, admin review, and a searchable public gallery.",
-    outcome:
-      "Used for customer-facing demo environments and internal enablement content.",
-    stack: ["Next.js", "Prisma", "Cloud SQL (MySQL)", "Cloudinary", "Google Cloud Run"],
+    summary:
+      "Turns uploaded videos into transcribed, AI-written tutorials with timestamped stills, then publishes them to a searchable gallery after review.",
+    outcome: "Powers demo environments and enablement content.",
+    stack: ["Next.js", "Prisma", "Cloud Run"],
     image: "assets/cld_video.png",
+    imageAlt: "Video Tutorial Platform gallery",
     liveUrl: "https://cld-video-tutorial-git-730346332312.europe-west1.run.app/",
-    accessNote: "Password-protected, password: tutorials",
+    accessNote: "password: tutorials",
   },
 ];
-
-const WORKSHOPS = {
-  intro:
-    "14+ hands-on technical workshops delivered in person and remotely across India, Israel, and the U.S., designed to move technical teams from theory to implementation.",
-  topics: [
-    "CDN, DNS, and TLS architecture",
-    "SQL and Snowflake analytics",
-    "Image and video transformation workflows with Cloudinary APIs and SDKs",
-    "Google Cloud infrastructure, deployment patterns, and operational design",
-    "AWS tooling, integrations, and cloud-native workflows",
-  ],
-};
 
 const WRITING = [
   {
@@ -127,9 +86,22 @@ const WRITING = [
   },
 ];
 
-const BACKGROUND = {
-  bio:
-    "Before Cloudinary, I worked as a full-stack developer in PHP, JavaScript, React, React Native, and SQL. That's where I built the product instincts I now use to scope solutions and evaluate tradeoffs with customers.",
-  founderNote:
-    "Before software, I founded and ran a brewery for six years, scaling from 2 to 20 employees and 20x revenue growth through to a successful exit. Same ownership mentality, now applied to enterprise technical relationships.",
-};
+const TIMELINE = [
+  {
+    years: "2022 – now",
+    title: "Cloudinary",
+    text: "Senior Developer Support Engineer (Solutions-Focused).",
+  },
+  {
+    years: "2021 – 22",
+    title: "Hold My Ticket",
+    text: "Full-stack developer on payments, auth, and production infrastructure.",
+  },
+  {
+    years: "2014 – 20",
+    title: "Ale Republic Brewery",
+    text: "Founder. Grew it from 2 to 20 people and 20x monthly revenue, then sold it.",
+  },
+];
+
+const LANGUAGES = "English · Spanish · Hebrew";

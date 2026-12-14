@@ -1,128 +1,160 @@
-/* Reads the data from content.js and injects it into the section shells
-   defined in index.html. Add content by editing content.js only. */
+/* Reads the data from content.js and injects it into the shells in
+   index.html. Add content by editing content.js only. */
 
-function el(tag, className, html) {
+function el(tag, className, text) {
   const node = document.createElement(tag);
   if (className) node.className = className;
-  if (html !== undefined) node.innerHTML = html;
+  if (text !== undefined) node.textContent = text;
   return node;
 }
 
+function link(text, href, className) {
+  const a = el("a", className, text);
+  a.href = href;
+  if (/^https?:/.test(href) || href.endsWith(".pdf")) {
+    a.target = "_blank";
+    a.rel = "noopener";
+  }
+  return a;
+}
+
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
 function renderHero() {
-  document.getElementById("hero-eyebrow").textContent = HERO.eyebrow;
   document.getElementById("hero-name").textContent = HERO.name;
+  document.getElementById("hero-role").textContent = HERO.role;
   document.getElementById("hero-thesis").textContent = HERO.thesis;
 
-  const chips = document.getElementById("hero-chips");
-  HERO.chips.forEach((chip) => chips.appendChild(el("li", "chip", chip)));
-
-  const emailLink = document.getElementById("hero-email");
-  emailLink.href = `mailto:${LINKS.email}`;
-  const linkedinLink = document.getElementById("hero-linkedin");
-  linkedinLink.href = LINKS.linkedin;
-}
-
-function renderCredibility() {
-  const grid = document.getElementById("credibility-grid");
-  CREDIBILITY.forEach((item) => {
-    const card = el("div", "card");
-    card.appendChild(el("p", "card-label", item.label));
-    card.appendChild(el("p", "card-detail", item.detail));
-    grid.appendChild(card);
+  const stats = document.getElementById("hero-stats");
+  HERO.stats.forEach(({ value, label }) => {
+    const item = el("div", "stat");
+    item.appendChild(el("dt", null, value));
+    item.appendChild(el("dd", null, label));
+    stats.appendChild(item);
   });
+
+  document.getElementById("hero-email").href = `mailto:${LINKS.email}`;
+  document.getElementById("hero-linkedin").href = LINKS.linkedin;
 }
 
-function renderCapabilities() {
-  const list = document.getElementById("capabilities-list");
-  CAPABILITIES.forEach((item) => list.appendChild(el("li", null, item)));
+function typePrompt() {
+  const target = document.getElementById("typed");
+  const text = target.dataset.text;
+  if (reducedMotion) {
+    target.textContent = text;
+    return;
+  }
+  let i = 0;
+  const tick = () => {
+    target.textContent = text.slice(0, ++i);
+    if (i < text.length) setTimeout(tick, 90);
+  };
+  setTimeout(tick, 400);
+}
+
+function renderWork() {
+  const list = document.getElementById("work-list");
+  WORK.forEach(({ key, text }) => {
+    const li = el("li");
+    li.appendChild(el("span", "work-key", key));
+    li.appendChild(el("span", "work-text", text));
+    list.appendChild(li);
+  });
 }
 
 function renderProjects() {
-  const grid = document.getElementById("project-grid");
-  PROJECTS.forEach((project) => {
-    const card = el("article", "project-card");
+  const wrap = document.getElementById("projects");
+  PROJECTS.forEach((p) => {
+    const card = el("article", "project");
 
-    if (project.image) {
-      const img = el("img", "project-image");
-      img.src = project.image;
-      img.alt = project.imageAlt || "";
+    if (p.image) {
+      const frame = el("div", "project-frame");
+      const img = el("img");
+      img.src = p.image;
+      img.alt = p.imageAlt || "";
       img.loading = "lazy";
-      card.appendChild(img);
+      frame.appendChild(img);
+      card.appendChild(frame);
     }
 
     const body = el("div", "project-body");
-    body.appendChild(el("p", "project-tag", project.tag));
-    body.appendChild(el("h3", null, project.name));
-    body.appendChild(el("p", "project-problem", project.problem));
-    body.appendChild(el("p", "project-solution", project.solution));
-    body.appendChild(el("p", "project-outcome", project.outcome));
+    body.appendChild(el("h3", null, p.name));
+    body.appendChild(el("p", "project-summary", p.summary));
+    body.appendChild(el("p", "project-outcome", p.outcome));
 
-    const stack = el("ul", "stack-list");
-    project.stack.forEach((s) => stack.appendChild(el("li", null, s)));
-    body.appendChild(stack);
+    const meta = el("div", "project-meta");
+    meta.appendChild(el("span", "stack", p.stack.join(" / ")));
+    const links = el("span", "project-links");
+    if (p.liveUrl) links.appendChild(link("live ↗", p.liveUrl));
+    if (p.repoUrl) links.appendChild(link("code ↗", p.repoUrl));
+    meta.appendChild(links);
+    body.appendChild(meta);
 
-    if (project.accessNote) {
-      body.appendChild(el("p", "project-access-note", project.accessNote));
-    }
-
-    const links = el("div", "project-links");
-    if (project.liveUrl) {
-      const live = el("a", "btn btn-ghost", "Live site");
-      live.href = project.liveUrl;
-      live.target = "_blank";
-      live.rel = "noopener";
-      links.appendChild(live);
-    }
-    if (project.repoUrl) {
-      const repo = el("a", "btn btn-ghost", "Repo");
-      repo.href = project.repoUrl;
-      repo.target = "_blank";
-      repo.rel = "noopener";
-      links.appendChild(repo);
-    }
-    body.appendChild(links);
+    if (p.accessNote) body.appendChild(el("p", "access-note", p.accessNote));
 
     card.appendChild(body);
-    grid.appendChild(card);
+    wrap.appendChild(card);
   });
-}
-
-function renderWorkshops() {
-  document.getElementById("workshops-intro").textContent = WORKSHOPS.intro;
-  const topics = document.getElementById("workshops-topics");
-  WORKSHOPS.topics.forEach((topic) => topics.appendChild(el("li", null, topic)));
 }
 
 function renderWriting() {
   const list = document.getElementById("writing-list");
   WRITING.forEach((post) => {
     const li = el("li");
-    const a = el("a", null, post.title);
-    a.href = post.url;
-    a.target = "_blank";
-    a.rel = "noopener";
-    li.appendChild(a);
+    li.appendChild(link(post.title, post.url));
     list.appendChild(li);
   });
 }
 
-function renderBackground() {
-  document.getElementById("background-bio").textContent = BACKGROUND.bio;
-  document.getElementById("background-founder").textContent = BACKGROUND.founderNote;
+function renderTimeline() {
+  const list = document.getElementById("timeline");
+  TIMELINE.forEach(({ years, title, text }) => {
+    const li = el("li");
+    li.appendChild(el("span", "years", years));
+    const body = el("div");
+    body.appendChild(el("strong", null, title));
+    body.appendChild(el("p", null, text));
+    li.appendChild(body);
+    list.appendChild(li);
+  });
+  document.getElementById("languages").textContent = `// speaks ${LANGUAGES}`;
 }
 
-function renderFooter() {
+function renderLinks() {
+  ["nav-resume", "footer-resume"].forEach((id) => {
+    document.getElementById(id).href = LINKS.resume;
+  });
   const email = document.getElementById("footer-email");
   email.href = `mailto:${LINKS.email}`;
   email.textContent = LINKS.email;
   document.getElementById("footer-linkedin").href = LINKS.linkedin;
 }
 
+function revealOnScroll() {
+  const nodes = document.querySelectorAll(".reveal");
+  if (reducedMotion || !("IntersectionObserver" in window)) {
+    nodes.forEach((n) => n.classList.add("is-visible"));
+    return;
+  }
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add("is-visible");
+          io.unobserve(e.target);
+        }
+      });
+    },
+    { threshold: 0.12 }
+  );
+  nodes.forEach((n) => io.observe(n));
+}
+
 renderHero();
-renderCredibility();
-renderCapabilities();
+typePrompt();
+renderWork();
 renderProjects();
-renderWorkshops();
 renderWriting();
-renderBackground();
-renderFooter();
+renderTimeline();
+renderLinks();
+revealOnScroll();
